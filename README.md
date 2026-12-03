@@ -1,3 +1,5 @@
+https://adventofcode.com/
+
 ## Setup
 Running Lua on [WSL](https://learn.microsoft.com/en-us/windows/wsl/install)
 ```sh
