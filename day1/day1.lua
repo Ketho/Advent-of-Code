@@ -21,18 +21,18 @@ local function CountList(arr)
 	return t
 end
 
-local function SortList(arr)
+local function SortList(arr, bigger)
 	local t = {}
 	for k, v in pairs(arr) do
 		table.insert(t, {k, v})
 	end
-	table.sort(t, function(a, b)
-		return a[2] > b[2]
-	end)
+	local sort_big = function(a, b) return a[2] > b[2] end
+	local sort_small = function(a, b) return a[2] < b[2] end
+	table.sort(t, bigger and sort_big or sort_small)
 	return t
 end
 
-local function GetTopThreeMult(tbl)
+local function GetResult(tbl)
 	local res = 1
 	for i = 1, 3 do
 		res = res * tbl[i][1]
@@ -40,24 +40,15 @@ local function GetTopThreeMult(tbl)
 	return res
 end
 
-local function GetBottomThreeMult(tbl)
-	local res = 1
-	for i = #tbl, #tbl-2, -1 do
-		res = res * tbl[i][1]
-	end
-	return res
-end
-
 local function Solve(number_list)
 	local counted = CountList(number_list)
-	local sorted = SortList(counted)
-	-- for k, v in pairs(sorted) do
-	-- 	print(k, v[1], v[2])
-	-- end
-	local answer1 = GetTopThreeMult(sorted)
+
+	local sorted1 = SortList(counted, true)
+	local answer1 = GetResult(sorted1)
 	print("day1: part1", answer1)
 
-	local answer2 = GetBottomThreeMult(sorted)
+	local sorted2 = SortList(counted)
+	local answer2 = GetResult(sorted2)
 	print("day1: part2", answer2)
 end
 
